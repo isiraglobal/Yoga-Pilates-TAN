@@ -230,35 +230,37 @@ export default function ScheduleView({ onSelectSlot, existingBookings }: Schedul
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="p-6 border border-[#1a1a1a] bg-[#f9f7f2] space-y-4">
-              <h4 className="font-serif text-xl text-[#1a1a1a]">Maya Lin</h4>
-              <p className="font-sans text-[10px] text-[#5a5a5a] uppercase tracking-wider font-semibold border-b border-[#e5e2d9] pb-2">
-                SoHo Reformer Specialist • NYC
-              </p>
-              <p className="font-sans text-xs text-[#5a5a5a] leading-relaxed font-light">
-                Maya emphasizes dynamic joint loading and pelvis stabilization to help city clients undo the stress of office jobs.
-              </p>
-            </div>
+          <div className="space-y-12">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="p-6 border border-[#1a1a1a] bg-[#f9f7f2] space-y-4 md:mt-0">
+                <h4 className="font-serif text-xl text-[#1a1a1a]">Maya Lin</h4>
+                <p className="font-sans text-[10px] text-[#5a5a5a] uppercase tracking-wider font-semibold border-b border-[#e5e2d9] pb-2">
+                  SoHo Reformer Specialist • NYC
+                </p>
+                <p className="font-sans text-xs text-[#5a5a5a] leading-relaxed font-light">
+                  Maya emphasizes dynamic joint loading and pelvis stabilization to help city clients undo the stress of office jobs.
+                </p>
+              </div>
 
-            <div className="p-6 border border-[#1a1a1a] bg-[#f9f7f2] space-y-4">
-              <h4 className="font-serif text-xl text-[#1a1a1a]">Marcus Chen</h4>
-              <p className="font-sans text-[10px] text-[#5a5a5a] uppercase tracking-wider font-semibold border-b border-[#e5e2d9] pb-2">
-                Athletic Trainer • Austin
-              </p>
-              <p className="font-sans text-xs text-[#5a5a5a] leading-relaxed font-light">
-                Marcus coordinates high-energy mat and reformer sessions that push mechanical limits safely for athletes.
-              </p>
-            </div>
+              <div className="p-6 border border-[#1a1a1a] bg-[#f9f7f2] space-y-4 md:mt-8">
+                <h4 className="font-serif text-xl text-[#1a1a1a]">Marcus Chen</h4>
+                <p className="font-sans text-[10px] text-[#5a5a5a] uppercase tracking-wider font-semibold border-b border-[#e5e2d9] pb-2">
+                  Athletic Trainer • Austin
+                </p>
+                <p className="font-sans text-xs text-[#5a5a5a] leading-relaxed font-light">
+                  Marcus coordinates high-energy mat and reformer sessions that push mechanical limits safely for athletes.
+                </p>
+              </div>
 
-            <div className="p-6 border border-[#1a1a1a] bg-[#f9f7f2] space-y-4">
-              <h4 className="font-serif text-xl text-[#1a1a1a]">Zoe Brooks</h4>
-              <p className="font-sans text-[10px] text-[#5a5a5a] uppercase tracking-wider font-semibold border-b border-[#e5e2d9] pb-2">
-                Contemporary Lead • Miami
-              </p>
-              <p className="font-sans text-xs text-[#5a5a5a] leading-relaxed font-light">
-                Zoe blends contemporary flow templates with high-intensity intervals to deliver fun, challenging core sequences.
-              </p>
+              <div className="p-6 border border-[#1a1a1a] bg-[#f9f7f2] space-y-4 md:mt-0">
+                <h4 className="font-serif text-xl text-[#1a1a1a]">Zoe Brooks</h4>
+                <p className="font-sans text-[10px] text-[#5a5a5a] uppercase tracking-wider font-semibold border-b border-[#e5e2d9] pb-2">
+                  Contemporary Lead • Miami
+                </p>
+                <p className="font-sans text-xs text-[#5a5a5a] leading-relaxed font-light">
+                  Zoe blends contemporary flow templates with high-intensity intervals to deliver fun, challenging core sequences.
+                </p>
+              </div>
             </div>
           </div>
         </div>

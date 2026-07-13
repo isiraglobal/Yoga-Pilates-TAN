@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, Sparkles, Check, CheckSquare, MessageSquare, ChevronDown, Video, ShieldAlert, Award, Instagram, Flame, Layout } from 'lucide-react';
+import { Check, CheckSquare, ChevronDown, ShieldAlert, Instagram } from 'lucide-react';
 import Timeline from './Timeline';
 import PricingRevenue from './PricingRevenue';
 
@@ -12,13 +12,13 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const benefits = [
-    { title: 'Free Venue Access', desc: 'Pre-negotiated premium spaces: lofts, rooftops, parks, and high-end studios at zero cost.', icon: Layout },
-    { title: 'Stripe & Calendly Setup', desc: 'Done-for-you custom booking configuration, tax compliance, and automated payouts.', icon: Check },
-    { title: 'Branded Marketing Flyers', desc: 'Bespoke high-fidelity digital and print flyer designs tailored to your aesthetic.', icon: Sparkles },
-    { title: 'Intro Photoshoot', desc: 'A sponsored 1-hour professional session to build your premium content library.', icon: Award },
-    { title: '10 vertical video clips/mo', desc: 'High-performing social clips with trending audios and captions ready to publish.', icon: Video },
-    { title: 'Local Event Crew', desc: '1-2 trained helpers on-site to handle check-in, set-up, and client greetings.', icon: Flame },
-    { title: 'Cross-Channel Promo', desc: 'Feature spots in local city guides, platform newsletters, and direct retargeting campaigns.', icon: MessageSquare }
+    { title: 'Free Venue Access', desc: 'Pre-negotiated premium spaces: lofts, rooftops, parks, and high-end studios at zero cost.' },
+    { title: 'Stripe & Calendly Setup', desc: 'Done-for-you custom booking configuration, tax compliance, and automated payouts.' },
+    { title: 'Branded Marketing Flyers', desc: 'Bespoke high-fidelity digital and print flyer designs tailored to your aesthetic.' },
+    { title: 'Intro Photoshoot', desc: 'A sponsored 1-hour professional session to build your premium content library.' },
+    { title: '10 vertical video clips/mo', desc: 'High-performing social clips with trending audios and captions ready to publish.' },
+    { title: 'Local Event Crew', desc: '1-2 trained helpers on-site to handle check-in, set-up, and client greetings.' },
+    { title: 'Cross-Channel Promo', desc: 'Feature spots in local city guides, platform newsletters, and direct retargeting campaigns.' }
   ];
 
   const faqs = [
@@ -35,6 +35,7 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
   return (
     <div className="w-full bg-[#f9f7f2]">
       {/* 1. Hero Section */}
+      {/* PLACEHOLDER: Hero background image — replace with brand-specific photography of a real BABAYOGA instructor-led session */}
       <section className="relative h-[800px] md:h-[850px] w-full flex items-center overflow-hidden border-b border-[#1a1a1a]">
         <div className="absolute inset-0 z-0">
           <div
@@ -53,7 +54,7 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
             transition={{ duration: 1 }}
             className="max-w-2xl text-[#f9f7f2]"
           >
-            <span className="font-sans text-xs font-bold tracking-[0.3em] uppercase text-[#dad7ce] bg-[#1a1a1a] px-3 py-1 inline-block mb-6">
+            <span className="font-sans text-xs font-bold tracking-[0.3em] uppercase text-[#dad7ce] inline-block mb-6 border-b border-[#dad7ce] pb-1">
               BABAYOGA • Pilates Partner Platform
             </span>
             <h1 className="font-serif text-[42px] md:text-[72px] leading-none mb-6 uppercase tracking-tight">
@@ -97,30 +98,27 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {benefits.map((b, idx) => {
-            const Icon = b.icon;
-            return (
-              <motion.div
-                key={b.title}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: idx * 0.05 }}
-                className="p-6 border border-[#1a1a1a] bg-[#f9f7f2] hover:bg-[#e5e2d9]/20 transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <div className="bg-[#1a1a1a] text-[#f9f7f2] w-9 h-9 flex items-center justify-center mb-4">
-                    <Icon className="w-4 h-4" />
-                  </div>
-                  <h3 className="font-serif text-lg text-[#1a1a1a] mb-2">{b.title}</h3>
-                  <p className="font-sans text-xs text-[#5a5a5a] leading-relaxed font-light">
-                    {b.desc}
-                  </p>
-                </div>
-              </motion.div>
-            );
-          })}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          {benefits.map((b, idx) => (
+            <motion.div
+              key={b.title}
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: idx * 0.06, ease: 'easeOut' }}
+              className="flex gap-5 items-start border-b border-[#1a1a1a]/10 pb-6"
+            >
+              <span className="font-serif text-4xl text-[#1a1a1a]/20 font-bold shrink-0 leading-none mt-1">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+              <div>
+                <h3 className="font-serif text-lg text-[#1a1a1a] mb-1">{b.title}</h3>
+                <p className="font-sans text-xs text-[#5a5a5a] leading-relaxed font-light">
+                  {b.desc}
+                </p>
+              </div>
+            </motion.div>
+          ))}
         </div>
       </section>
 
@@ -271,6 +269,7 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
           <h2 className="font-serif text-3xl md:text-5xl text-[#1a1a1a] mb-12">
             #YOURCITYPILATES LOOP
           </h2>
+          {/* PLACEHOLDER: Social proof images — replace with real instructor/class photos from BABAYOGA sessions */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
               'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=600&auto=format&fit=crop',

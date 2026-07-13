@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { Analytics } from '@vercel/analytics/react';
 import { Booking, ClassSlot, StudioClass } from './types';
 
 // Component imports
@@ -289,11 +290,27 @@ export default function App() {
         <div className="px-6 md:px-16 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12">
           
           {/* Brand Col */}
-          <div className="md:col-span-4 space-y-4">
+          <div className="md:col-span-4 space-y-6">
             <h4 className="font-serif text-3xl tracking-wide uppercase">BABAYOGA</h4>
-            <p className="font-sans text-xs text-[#dad7ce] max-w-xs leading-relaxed font-light">
-              Your Virtual Business Manager — for Pilates Pros. We handle the tech. You teach the magic.
-            </p>
+            <div className="space-y-3">
+              <p className="font-sans text-[10px] text-[#dad7ce] font-semibold tracking-widest uppercase">
+                WEEKLY STUDIO BRIEF
+              </p>
+              <p className="font-sans text-[11px] text-[#dad7ce] leading-relaxed font-light">
+                New venue drops, instructor spotlights, and class openings. One email, every Friday.
+              </p>
+              <div className="flex border border-[#dad7ce]/30">
+                <input
+                  type="email"
+                  placeholder="your@email.com"
+                  className="bg-transparent text-[#f9f7f2] text-[10px] px-3 py-2.5 flex-1 border-0 outline-hidden font-sans uppercase tracking-wider placeholder:text-[#dad7ce]/50"
+                  aria-label="Email address for newsletter"
+                />
+                <button className="bg-[#f9f7f2] text-[#1a1a1a] text-[9px] font-bold uppercase tracking-widest px-4 py-2.5 hover:bg-[#dad7ce] transition-colors cursor-pointer shrink-0">
+                  Subscribe
+                </button>
+              </div>
+            </div>
             <p className="font-sans text-[10px] text-[#dad7ce] font-semibold tracking-widest uppercase">
               © 2026 BABAYOGA • ALL RIGHTS RESERVED
             </p>
@@ -359,6 +376,7 @@ export default function App() {
         onBookingSuccess={handleBookingSuccess}
         existingBookings={bookings}
       />
+      <Analytics />
     </div>
   );
 }

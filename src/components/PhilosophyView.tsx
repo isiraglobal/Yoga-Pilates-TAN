@@ -55,32 +55,35 @@ export default function PhilosophyView({ onNavigate }: PhilosophyViewProps) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-          {pillars.map((pillar, idx) => (
-            <motion.div
-              key={pillar.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: idx * 0.1 }}
-              className="p-8 border border-[#1a1a1a] bg-[#f9f7f2] flex flex-col justify-between hover:bg-[#e5e2d9]/25 transition-all group"
-            >
-              <div className="space-y-6">
-                <div className="w-12 h-12 bg-[#e5e2d9] text-[#1a1a1a] flex items-center justify-center border border-[#1a1a1a] group-hover:bg-[#1a1a1a] group-hover:text-[#f9f7f2] transition-all duration-300">
-                  <pillar.icon className="w-5 h-5" />
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+          {pillars.map((pillar, idx) => {
+            const colSpan = idx === 2 ? 'md:col-span-12' : 'md:col-span-5';
+            return (
+              <motion.div
+                key={pillar.title}
+                initial={{ opacity: 0, x: idx === 1 ? 20 : -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.7, delay: idx * 0.08, ease: 'easeOut' }}
+                className={`${colSpan} p-8 border border-[#1a1a1a] bg-[#f9f7f2] hover:bg-[#e5e2d9]/25 transition-all group`}
+              >
+                <div className="space-y-6">
+                  <div className="w-12 h-12 bg-[#e5e2d9] text-[#1a1a1a] flex items-center justify-center border border-[#1a1a1a] group-hover:bg-[#1a1a1a] group-hover:text-[#f9f7f2] transition-all duration-300">
+                    <pillar.icon className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <span className="text-[10px] font-semibold text-[#5a5a5a] tracking-widest block uppercase">
+                      {pillar.subtitle}
+                    </span>
+                    <h3 className="font-serif text-2xl text-[#1a1a1a] mt-1 mb-3">{pillar.title}</h3>
+                    <p className="font-sans text-xs md:text-sm text-[#5a5a5a] leading-relaxed font-light">
+                      {pillar.description}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <span className="text-[10px] font-semibold text-[#5a5a5a] tracking-widest block uppercase">
-                    {pillar.subtitle}
-                  </span>
-                  <h3 className="font-serif text-2xl text-[#1a1a1a] mt-1 mb-3">{pillar.title}</h3>
-                  <p className="font-sans text-xs md:text-sm text-[#5a5a5a] leading-relaxed font-light">
-                    {pillar.description}
-                  </p>
-                </div>
-              </div>
-            </motion.div>
-          ))}
+              </motion.div>
+            );
+          })}
         </div>
       </section>
 

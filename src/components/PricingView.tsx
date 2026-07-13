@@ -80,15 +80,18 @@ export default function PricingView({ onNavigate }: PricingViewProps) {
 
       {/* Main Pricing Cards */}
       <section className="py-20 md:py-32 px-6 md:px-16 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
-          {plans.map((plan, idx) => (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          {plans.map((plan, idx) => {
+            const colSpan = plan.popular ? 'lg:col-span-5' : 'lg:col-span-3';
+            const animationX = idx === 1 ? 0 : idx === 0 ? -20 : 20;
+            return (
             <motion.div
               key={plan.name}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: animationX }}
+              whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: idx * 0.1 }}
-              className={`flex flex-col justify-between p-8 border ${
+              transition={{ duration: 0.6, delay: 0.1, ease: 'easeOut' }}
+              className={`${colSpan} flex flex-col justify-between p-8 border ${
                 plan.popular 
                   ? 'border-[#1a1a1a] bg-[#e5e2d9]/15 ring-1 ring-[#1a1a1a]' 
                   : 'border-[#1a1a1a] bg-[#f9f7f2] hover:bg-[#e5e2d9]/10'
@@ -138,7 +141,8 @@ export default function PricingView({ onNavigate }: PricingViewProps) {
                 </button>
               </div>
             </motion.div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
