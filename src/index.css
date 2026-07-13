@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Hanken+Grotesk:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "EB Garamond", serif;
+  --font-sans: "Hanken Grotesk", sans-serif;
+  
+  --color-primary: #1a1a1a;
+  --color-on-primary: #f9f7f2;
+  --color-primary-container: #e5e2d9;
+  --color-on-primary-container: #4a4a4a;
+  --color-secondary: #5a5a5a;
+  --color-background: #f9f7f2;
+  --color-on-background: #1a1a1a;
+  --color-surface: #f9f7f2;
+  --color-surface-container: #e5e2d9;
+  --color-surface-container-high: #dad7ce;
+  --color-surface-container-highest: #cfcbc0;
+  --color-outline-variant: #1a1a1a;
+  --color-outline: #1a1a1a;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f9f7f2;
+}
+::-webkit-scrollbar-thumb {
+  background: #dad7ce;
+  border: 1px solid #1a1a1a;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1a1a1a;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-background);
+  color: var(--color-on-background);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-serif {
+  font-family: var(--font-serif);
+}
