@@ -47,7 +47,7 @@ export default function BookingModal({
       setError('Please enter your full name.');
       return;
     }
-    if (!email.trim() || !email.includes('@')) {
+    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       setError('Please enter a valid email address.');
       return;
     }
@@ -186,6 +186,8 @@ export default function BookingModal({
                       onChange={(e) => setName(e.target.value)}
                       placeholder="e.g., Jean-Michel Frank"
                       required
+                      maxLength={100}
+                      autoComplete="name"
                       className="w-full bg-[#e5e2d9] border-0 border-b border-[#1a1a1a] py-2.5 pl-10 pr-4 text-sm focus:ring-0 focus:border-[#1a1a1a] transition-all outline-hidden text-[#1a1a1a]"
                     />
                   </div>
@@ -204,6 +206,9 @@ export default function BookingModal({
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="e.g., frank@design.com"
                         required
+                        maxLength={254}
+                        autoComplete="email"
+                        inputMode="email"
                         className="w-full bg-[#e5e2d9] border-0 border-b border-[#1a1a1a] py-2.5 pl-10 pr-4 text-sm focus:ring-0 focus:border-[#1a1a1a] transition-all outline-hidden text-[#1a1a1a]"
                       />
                     </div>
@@ -220,6 +225,9 @@ export default function BookingModal({
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="e.g., +1 (555) 019-2834"
                         required
+                        maxLength={32}
+                        autoComplete="tel"
+                        inputMode="tel"
                         className="w-full bg-[#e5e2d9] border-0 border-b border-[#1a1a1a] py-2.5 pl-10 pr-4 text-sm focus:ring-0 focus:border-[#1a1a1a] transition-all outline-hidden text-[#1a1a1a]"
                       />
                     </div>
@@ -334,6 +342,7 @@ export default function BookingModal({
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="e.g., Prior lower back injury L4/L5, shoulder instability on left side."
                 rows={3}
+                maxLength={500}
                 className="w-full bg-[#e5e2d9] border-0 border-b border-[#1a1a1a] py-2.5 px-4 text-sm focus:ring-0 focus:border-[#1a1a1a] transition-all outline-hidden resize-none text-[#1a1a1a]"
               />
             </div>

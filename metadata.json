@@ -1,6 +1,0 @@
-{
-  "name": "Estrella Studio",
-  "description": "An architectural movement sanctuary refining physical strength and spatial clarity through curated Yoga and Pilates.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

@@ -12,9 +12,12 @@ interface MyBookingsViewProps {
 export default function MyBookingsView({ bookings, onCancelBooking, onNavigate }: MyBookingsViewProps) {
   
   const generateICSFile = (booking: Booking) => {
-    const title = `Estrella Studio - ${booking.className}`;
-    const description = `Practice with instructor ${booking.instructor} at Estrella Studio. ${booking.room}.`;
-    const location = `Estrella Studio, 100 Main Archway Boulevard`;
+    // Escape ICS text values (RFC 5545) so booking fields cannot inject
+    // extra properties via CR/LF, semicolons, or commas.
+    const esc = (v: string) => v.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r\n|\r|\n/g, '\\n');
+    const title = esc(`Estrella Studio - ${booking.className}`);
+    const description = esc(`Practice with instructor ${booking.instructor} at Estrella Studio. ${booking.room}.`);
+    const location = esc(`Estrella Studio, 100 Main Archway Boulevard`);
     
     // Simple mock start/end date generation for calendar
     const icsContent = [
@@ -35,10 +38,11 @@ export default function MyBookingsView({ bookings, onCancelBooking, onNavigate }
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.setAttribute('download', `${booking.className.replace(/\s+/g, '_')}_Booking.ics`);
+    link.setAttribute('download', `${booking.className.replace(/[^\w-]+/g, '_')}_Booking.ics`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    URL.revokeObjectURL(url);
   };
 
   return (

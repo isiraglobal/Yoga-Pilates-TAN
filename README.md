@@ -1,20 +1,36 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# BABAYOGA — Yoga & Pilates Partner Platform
 
-# Run and deploy your AI Studio app
+A frontend-only React + Vite + Tailwind CSS v4 site for the BABAYOGA Pilates
+partner platform: class schedule and booking, instructor onboarding, venue
+partnering, and pricing.
 
-This contains everything you need to run your app locally.
+## Run locally
 
-View your app in AI Studio: https://ai.studio/apps/78aa78e0-63dd-46ff-998b-ad2ba5964323
+Prerequisites: Node.js 18+
 
-## Run Locally
+```bash
+npm install
+npm run dev
+```
 
-**Prerequisites:**  Node.js
+Open http://localhost:3000
 
+## Build & deploy
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```bash
+npm run build
+npm run preview   # preview the production build
+npm run lint      # typecheck (tsc --noEmit)
+```
+
+Deploy `dist/` to any static host. `vercel.json` ships security headers
+(Content-Security-Policy, HSTS, nosniff, frame denial, Referrer-Policy,
+Permissions-Policy) for Vercel deployments.
+
+## Notes
+
+- No environment variables or API keys are required — there is no backend
+  and no secrets in this repo. Bookings are stored client-side only
+  (personal details such as email/phone/medical notes are kept in memory
+  and never written to `localStorage`).
+- Never commit real credentials. `.env*` files are git-ignored.

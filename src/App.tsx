@@ -38,22 +38,55 @@ export default function App() {
   // Custom notifications state
   const [notification, setNotification] = useState<{ type: 'success' | 'error', message: string } | null>(null);
 
-  // Load bookings from local storage on component mount
+  // Load bookings from local storage on component mount.
+  // Stored data is untrusted (any script on this origin can write it), so
+  // validate the shape before it reaches state/rendering.
   useEffect(() => {
-    const saved = localStorage.getItem('babayoga_platform_bookings');
-    if (saved) {
-      try {
-        setBookings(JSON.parse(saved));
-      } catch (err) {
-        console.error('Failed to parse saved bookings', err);
-      }
+    try {
+      const saved = localStorage.getItem('babayoga_platform_bookings');
+      if (!saved) return;
+      const parsed: unknown = JSON.parse(saved);
+      if (!Array.isArray(parsed)) return;
+      const valid = parsed.filter((b): b is Booking =>
+        typeof b === 'object' && b !== null &&
+        typeof (b as Booking).id === 'string' &&
+        typeof (b as Booking).className === 'string' &&
+        typeof (b as Booking).instructor === 'string' &&
+        typeof (b as Booking).day === 'string' &&
+        typeof (b as Booking).time === 'string' &&
+        typeof (b as Booking).room === 'string'
+      ).map((b) => ({
+        ...b,
+        userName: typeof b.userName === 'string' ? b.userName : '',
+        userEmail: typeof b.userEmail === 'string' ? b.userEmail : '',
+        userPhone: typeof b.userPhone === 'string' ? b.userPhone : '',
+        type: b.type === 'Yoga' || b.type === 'Pilates' || b.type === 'Intensive' ? b.type : 'Yoga',
+        createdAt: typeof b.createdAt === 'string' ? b.createdAt : '',
+        spotNumber: typeof b.spotNumber === 'number' ? b.spotNumber : undefined,
+        notes: typeof b.notes === 'string' ? b.notes : undefined,
+      }));
+      setBookings(valid);
+    } catch (err) {
+      console.error('Failed to parse saved bookings', err);
     }
   }, []);
 
-  // Sync bookings to local storage on change
+  // Sync bookings to local storage on change.
+  // Persist only the fields the UI renders — name/email/phone/medical notes
+  // stay in memory only and are never written to localStorage.
   const saveBookings = (newBookings: Booking[]) => {
     setBookings(newBookings);
-    localStorage.setItem('babayoga_platform_bookings', JSON.stringify(newBookings));
+    try {
+      const persistable = newBookings.map(({ userName: _n, userEmail: _e, userPhone: _p, notes: _notes, ...rest }) => ({
+        ...rest,
+        userName: '',
+        userEmail: '',
+        userPhone: '',
+      }));
+      localStorage.setItem('babayoga_platform_bookings', JSON.stringify(persistable));
+    } catch (err) {
+      console.error('Failed to save bookings', err);
+    }
   };
 
   const handleBookingSuccess = (newBooking: Booking) => {
@@ -303,6 +336,9 @@ export default function App() {
                 <input
                   type="email"
                   placeholder="your@email.com"
+                  maxLength={254}
+                  autoComplete="email"
+                  inputMode="email"
                   className="bg-transparent text-[#f9f7f2] text-[10px] px-3 py-2.5 flex-1 border-0 outline-hidden font-sans uppercase tracking-wider placeholder:text-[#dad7ce]/50"
                   aria-label="Email address for newsletter"
                 />
